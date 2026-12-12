@@ -3,7 +3,7 @@ import { StyledButtonBookmark } from './ButtonBookmarkStyle';
 import { useAuth } from '@/hooks/useAuth';
 import { useBookmarks } from '@/hooks/useBookmarks';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { api } from '@lib/api';
 
 export type ButtonBookmarkProps = {
    idMedia: number;
@@ -24,8 +24,8 @@ export default function ButtonBookmark({ idMedia, mediaType, buttonCard, isBookm
          return;
       }
       try {
-         const response = await axios.post(
-            'http://localhost:3000/api/addBookmarks',
+         const response = await api.post(
+            '/api/addBookmarks',
             { idMedia, mediaType },
             {
                headers: {

@@ -1,5 +1,6 @@
 import { useForm, SubmitHandler } from 'react-hook-form';
-import axios from 'axios';
+import { isAxiosError } from 'axios';
+import { api } from '@lib/api';
 import { useState } from 'react';
 import {
    StyledButton,
@@ -40,14 +41,14 @@ const AuthForm = ({ mode }: Props) => {
       const { email, password } = data;
 
       try {
-         const response = await axios.post(`http://localhost:3000/api/${mode}`, { email, password });
+         const response = await api.post(`/api/${mode}`, { email, password });
          const token = response.data.token;
          if (mode === 'login') {
             login(token);
          }
          navigate('/');
       } catch (error) {
-         if (axios.isAxiosError(error)) {
+         if (isAxiosError(error)) {
             const errorMessage = error.response?.data?.message;
 
             setApiError(
