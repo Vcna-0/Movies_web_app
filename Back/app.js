@@ -7,6 +7,7 @@ const swaggerUi = require('swagger-ui-express');
 
 const userRoutes = require('./routes/userRoute');
 const bookmarksRoutes = require('./routes/bookmarksRoute');
+const tmdbRoutes = require('./routes/tmdbRoute');
 
 const swaggerDefinition = {
   openapi: '3.0.0',
@@ -76,6 +77,7 @@ app.use(express.json());
 
 app.use('/api', userRoutes);
 app.use('/api', bookmarksRoutes);
+app.use('/api/tmdb', tmdbRoutes);
 
 
 

@@ -20,7 +20,4 @@ export default defineConfig({
          '@context': path.resolve(__dirname, 'src/context/'),
       },
    },
-   define: {
-      'process.env': process.env,
-   },
 });
