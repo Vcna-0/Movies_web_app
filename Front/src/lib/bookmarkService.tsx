@@ -1,5 +1,5 @@
 import { Bookmark, MovieResult, TvResult } from '@/type';
-import axios from 'axios';
+import { api } from '@lib/api';
 import { findById } from '@lib/theMovieDB';
 
 export const fetchBookmarks = async (setBookmarks: React.Dispatch<React.SetStateAction<Bookmark[]>>) => {
@@ -7,7 +7,7 @@ export const fetchBookmarks = async (setBookmarks: React.Dispatch<React.SetState
    if (!token) return;
 
    try {
-      const response = await axios.get('http://localhost:3000/api/bookmarks/getBookmarks', {
+      const response = await api.get('/api/getBookmarks', {
          headers: {
             Authorization: `Bearer ${token}`,
          },

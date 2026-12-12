@@ -36,7 +36,6 @@ export default function TrendingSlider({ data }: { data: SliderMovieType[] }) {
                }
                buttonBookmarkVisible={true}
                isBookmarked={isBookmarked}
-               refreshBookmarks={refreshBookmarks}
             />
          </StyledCard>
       );

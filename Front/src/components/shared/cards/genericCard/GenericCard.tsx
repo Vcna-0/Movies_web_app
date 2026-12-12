@@ -9,18 +9,16 @@ import {
    StyledFigure,
 } from './GenericCardStyles';
 
-export interface GenericCardProps {
+export type GenericCardProps = {
    link?: string;
    idMedia: number;
-   mediaType: string;
    name: string;
    description: string;
    imgPath: string;
-   buttonBookmarkVisible?: boolean;
    isBookmarked?: boolean;
    className?: string;
    children?: React.ReactNode;
-}
+} & ({ buttonBookmarkVisible: true; mediaType: string } | { buttonBookmarkVisible?: false; mediaType?: string });
 
 export default function GenericCard({
    children,

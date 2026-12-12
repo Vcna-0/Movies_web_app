@@ -33,6 +33,13 @@ VITE_APP_TMDB_ENDPOINT = "https://api.themoviedb.org/3"
 VITE_APP_TMDB_IMAGE_ENDPOINT = "https://image.tmdb.org/t/p"
 VITE_YT_API_KEY = votreCléApiYoutube`  
 
+### URL de l’API
+
+| Environnement | `VITE_API_URL` |
+| --- | --- |
+| Développement local | Facultative, `http://localhost:3000` par défaut |
+| Front et API hébergés séparément | URL publique du serveur Node.js, définie au build du front |
+
 ### Contexte du projet
 
 Le challenge est de développer une application web de catalogue de films et de la rendre aussi proche que possible du design. 

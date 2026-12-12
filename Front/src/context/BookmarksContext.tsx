@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
-import axios from 'axios';
+import { api } from '@lib/api';
 import { MovieResult, TvResult } from '@/type';
 import { findById } from '@/lib/theMovieDB';
 
@@ -31,7 +31,7 @@ export const BookmarkProvider: React.FC<{ children: ReactNode }> = ({ children }
       if (!token) return;
 
       try {
-         const response = await axios.get('http://localhost:3000/api/getBookmarks', {
+         const response = await api.get('/api/getBookmarks', {
             headers: {
                Authorization: `Bearer ${token}`,
             },
